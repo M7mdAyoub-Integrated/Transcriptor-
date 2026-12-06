@@ -79,6 +79,7 @@ Settings (`repair` in `backend\config.json`): `least_uses` (2: how often the rec
 ## Static frontend (you deploy it)
 1. Run `BuildFrontend.bat` (optionally `BuildFrontend.bat https://api.example.com`); it refreshes `D:\transcript\NETLIFY_READY` and keeps a valid existing origin.
 2. Set `apiBaseUrl` in `NETLIFY_READY\config.json` to your HTTPS backend origin (no path), then drag the folder into Netlify Drop. Until it is set, uploads are disabled. Changing it needs no rebuild, only redeploying the folder.
+3. Or connect this GitHub repository to Netlify instead of using Netlify Drop: `netlify.toml` makes Netlify publish `NETLIFY_READY` as it is, with no build. On Cloudflare Pages, leave the build command empty and set the build output directory to `NETLIFY_READY`. Push after every `BuildFrontend.bat` run or `config.json` change, so the site updates.
 
 Hosted use also needs, from you: an HTTPS gateway that **authenticates users before any request reaches this backend**, and these environment variables before `Start.bat`: `ALLOWED_ORIGINS=https://your-site.netlify.app` and `ALLOWED_HOSTS=api.example.com` (Host header the gateway forwards). Job tokens protect individual jobs; they do not authorize uploads. The frontend sends no cookies, so a cookie-based gateway login on another origin needs integration work. Check the gateway's body-size limit. Remote operation is not verified.
 

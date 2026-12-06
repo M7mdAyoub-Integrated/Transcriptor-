@@ -1,0 +1,5 @@
+# Netlify: publish the ready-made page in NETLIFY_READY exactly as it is.
+# Nothing is built on Netlify. Refresh NETLIFY_READY on the PC with BuildFrontend.bat, then push.
+[build]
+  publish = "NETLIFY_READY"
+  command = "echo No build step"
