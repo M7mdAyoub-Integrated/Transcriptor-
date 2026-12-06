@@ -1,0 +1,46 @@
+{
+  "model_path": "models/faster-whisper-large-v3",
+  "language_models": {
+    "ar": "models/w3-iraqi"
+  },
+  "device": "cuda",
+  "compute_type": "float16",
+  "fallback_compute_type": "int8_float16",
+  "preferred_languages": ["ar", "en"],
+  "arabic_with_english_token": true,
+  "english_graft": true,
+  "guarded_hint": true,
+  "hint": "هسه عدنا meeting ويا الـ team، لازم أخلص الـ project قبل الـ deadline وأدز email للـ manager. شنو رأيك بالـ application الجديد؟",
+  "segmentation": {
+    "min_silence_ms": 500,
+    "pad_ms": 300,
+    "min_clip_s": 3,
+    "max_clip_s": 15
+  },
+  "decoding": {
+    "beam_size": 5,
+    "temperatures": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  },
+  "speakers": {
+    "segmentation": "models/speakers/segmentation.onnx",
+    "embedding": "models/speakers/embedding.onnx",
+    "threshold": 0.7,
+    "same_voice": 0.7,
+    "least_share": 0.01,
+    "shift": 0.25,
+    "shortest_turn_seconds": 1.0
+  },
+  "layout": {
+    "pause_seconds": 2.0,
+    "paragraph_seconds": 45,
+    "speaker_label": "Speaker"
+  },
+  "project": {
+    "folder": "project",
+    "prefer": "latin"
+  },
+  "repair": {
+    "least_uses": 2,
+    "margin": 1.5
+  }
+}

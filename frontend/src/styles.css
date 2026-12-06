@@ -1,0 +1,108 @@
+:root {
+  --integrated-orange: #F26E22;
+  --integrated-orange-deep: #B4470A;
+  --integrated-orange-soft: #F9C9A8;
+  --integrated-charcoal: #47474A;
+  --integrated-ink: #1C1C1C;
+  --integrated-paper: #F7F4EF;
+  --integrated-white: #FFFFFF;
+  --integrated-grey: #8C8C8E;
+  --integrated-grey-light: #C9C9CC;
+  --integrated-sand: #E2DED7;
+  /* Gill Sans MT is the brand face; Cabin is its closest free match (brand book p. 14). */
+  --font-primary: "Gill Sans MT", "Gill Sans", Cabin, "Noto Sans Arabic", sans-serif;
+  color-scheme: light;
+}
+html, body, button, input, textarea, select { font-family: var(--font-primary); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--integrated-paper); color: var(--integrated-ink); font-size: 18px; line-height: 1.5; }
+#root { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 0 16px; overflow: hidden; }
+
+/* Brand rings, bottom right, behind everything */
+.rings { position: absolute; right: -260px; bottom: -280px; width: 760px; height: 760px; pointer-events: none; z-index: 0; }
+.rings circle { fill: none; stroke: var(--integrated-sand); stroke-width: 14; stroke-linecap: round; }
+.rings .tint { stroke: var(--integrated-orange-soft); }
+header, main, footer { position: relative; z-index: 1; }
+
+/* Logo top left and tagline bottom left, at the window's edges; the upload card stays in the centre. */
+header { width: 100%; padding: 28px clamp(16px, 2.5vw, 48px); display: flex; align-items: center; gap: 14px; }
+header img { width: 40px; height: 38px; object-fit: contain; flex: none; }
+.brand { display: flex; flex-direction: column; line-height: 1.1; text-transform: uppercase; letter-spacing: .14em; }
+.brand-name { font-size: 20px; font-weight: 700; }
+.brand-sub { font-size: 13px; color: var(--integrated-charcoal); }
+
+main { width: 100%; max-width: 640px; padding: 40px 0 64px; display: flex; flex-direction: column; gap: 28px; }
+.intro { display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.card { width: 100%; background: var(--integrated-white); border: 1px solid var(--integrated-sand); border-radius: 16px; padding: 28px; box-shadow: 0 1px 2px rgb(28 28 28 / 4%), 0 12px 32px rgb(28 28 28 / 7%); display: flex; flex-direction: column; gap: 18px; text-align: center; }
+h1 { margin: 0; font-size: 46px; line-height: 1.1; font-weight: 700; }
+.card h1 { font-size: 32px; line-height: 1.15; }
+h1:focus { outline: none; }
+p { margin: 0; }
+.lead { color: var(--integrated-charcoal); font-size: 20px; }
+.card .lead { margin-top: -8px; }
+.small { font-size: 15px; color: var(--integrated-charcoal); }
+
+.drop { border: 2px dashed var(--integrated-grey-light); background: var(--integrated-paper); border-radius: 12px; padding: 40px 20px; display: flex; flex-direction: column; gap: 14px; align-items: center; transition: border-color .15s, background .15s; }
+.drop.over { border-color: var(--integrated-orange); background: var(--integrated-white); }
+.drop-icon { width: 60px; height: 60px; border-radius: 50%; background: var(--integrated-white); border: 1px solid var(--integrated-sand); display: flex; align-items: center; justify-content: center; }
+.drop-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--integrated-orange-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.drop-title { font-size: 19px; font-weight: 700; }
+/* Phones and tablets cannot drag files in, so they are asked to choose one instead. */
+.touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .touch { display: inline; } .no-touch { display: none; } }
+.file { border: 1px solid var(--integrated-sand); background: var(--integrated-paper); border-radius: 12px; padding: 16px 18px; display: flex; gap: 12px; justify-content: space-between; align-items: center; text-align: start; }
+.file > div:first-child { min-width: 0; display: flex; flex-direction: column; }
+.row { display: flex; gap: 4px; flex: none; }
+.name { font-weight: 700; overflow-wrap: anywhere; }
+.center { text-align: center; }
+
+button { font-size: 18px; min-height: 48px; border-radius: 8px; cursor: pointer; padding: 10px 24px; border: 1px solid transparent; }
+.primary { background: var(--integrated-orange); color: var(--integrated-ink); font-weight: 700; width: 100%; min-height: 52px; }
+.primary:hover:not(:disabled) { background: var(--integrated-orange-deep); color: var(--integrated-white); }
+.secondary { background: var(--integrated-white); color: var(--integrated-ink); border-color: var(--integrated-charcoal); }
+.secondary:hover:not(:disabled) { color: var(--integrated-orange-deep); border-color: var(--integrated-orange-deep); }
+.wide { width: 100%; }
+button:disabled { background: var(--integrated-sand); color: var(--integrated-charcoal); border-color: transparent; cursor: not-allowed; }
+.link { background: none; border: 0; color: var(--integrated-orange-deep); text-decoration: underline; padding: 8px; min-height: 44px; font-size: 16px; }
+.link:hover { color: var(--integrated-ink); }
+:focus-visible { outline: 3px solid var(--integrated-orange-deep); outline-offset: 2px; }
+
+.consent { display: flex; gap: 12px; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; font-size: 16px; text-align: start; }
+.consent input { width: 22px; height: 22px; accent-color: var(--integrated-orange-deep); flex: none; }
+.options { border: 1px solid var(--integrated-sand); border-radius: 12px; padding: 12px 18px 16px; margin: 0; display: flex; flex-direction: column; gap: 8px; text-align: start; font-size: 16px; min-width: 0; }
+.options legend { font-weight: 700; padding: 0 6px; }
+.options label { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-height: 44px; cursor: pointer; }
+.options input { width: 22px; height: 22px; accent-color: var(--integrated-orange-deep); flex: none; }
+.options select { font-size: 16px; min-height: 44px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--integrated-charcoal); border-radius: 8px; background: var(--integrated-white); color: var(--integrated-ink); margin-inline-start: auto; }
+.options select:disabled { background: var(--integrated-sand); cursor: not-allowed; }
+.format { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
+
+.notice { border: 1px solid var(--integrated-orange); border-inline-start-width: 6px; border-radius: 8px; padding: 14px 16px; text-align: start; font-size: 16px; }
+.error { color: var(--integrated-orange-deep); font-weight: 700; }
+.error::before { content: "⚠ "; }
+/* The lock sits right before the words, also when the line wraps on a phone. */
+.privacy { text-align: center; }
+.privacy svg { width: 16px; height: 16px; vertical-align: -2px; margin-inline-end: 8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.track { height: 12px; border-radius: 6px; background: var(--integrated-sand); overflow: hidden; }
+.bar { height: 100%; background: var(--integrated-orange); border-radius: 6px; transition: width .4s ease; }
+.bar.unknown { width: 30%; animation: slide 1.6s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--integrated-charcoal); font-size: 16px; min-height: 24px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+footer { width: 100%; margin-top: auto; padding: 24px clamp(16px, 2.5vw, 48px); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--integrated-charcoal); }
+
+@media (max-width: 560px) {
+  header { padding: 20px 4px; }
+  main { padding-top: 16px; gap: 22px; }
+  h1 { font-size: 32px; }
+  .card h1 { font-size: 27px; }
+  .lead { font-size: 18px; }
+  .card { padding: 22px 16px; }
+  .drop { padding: 28px 16px; }
+  .file { flex-direction: column; align-items: stretch; }
+  .rings { display: none; }
+  footer { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } .bar.unknown { animation: none; width: 100%; opacity: .5; } .drop { transition: none; } }
