@@ -161,7 +161,7 @@ export function App() {
             </div>
           ) : (
             <div className="file" onDragOver={e => e.preventDefault()} onDrop={drop}>
-              <div><bdi dir="auto" className="name">{file.name}</bdi>
+              <div><bdi dir="auto" className="name" title={file.name}>{file.name}</bdi>
                 <span className="small">{bytes(file.size)}{duration !== null && ` · ${clock(duration)}`}</span></div>
               <div className="row"><button className="link" onClick={() => input.current?.click()}>Change</button><button className="link" onClick={clear}>Remove</button></div>
             </div>
